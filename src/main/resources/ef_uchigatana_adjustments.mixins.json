@@ -5,6 +5,8 @@
   "compatibilityLevel": "JAVA_8",
   "refmap": "ef_uchigatana_adjustments.refmap.json",
   "mixins": [
+    "AccessorAnimationEvent",
+    "AccessorInTimeEvent",
     "compat.AccessorRenderUchigatanaX",
     "compat.MixinBattojutsuPassiveX",
     "compat.efn.MixinHFBladePassive",
@@ -16,7 +18,9 @@
     "compat.MixinRenderUchigatanaX",
     "compat.efn.MixinRenderMurasama",
     "compat.efn.MixinMurasamaSheathEffect",
-    "compat.efn.MixinRenderYamato"
+    "compat.efn.MixinRenderYamato",
+    "compat.efn.MixinLivingEntityPatchSound",
+    "compat.efn.MixinEFNHFBladeAnimations"
   ],
   "injectors": {
     "defaultRequire": 1

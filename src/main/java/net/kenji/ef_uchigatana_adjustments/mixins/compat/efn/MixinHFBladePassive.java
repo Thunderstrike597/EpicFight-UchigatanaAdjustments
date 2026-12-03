@@ -152,7 +152,8 @@ public abstract class MixinHFBladePassive {
                 && efUchi$wasRestoredRecently((Player) instance.getOriginal())) {
             return;
         }
-        instance.playSound(sound, vol, pitch);
+        if(!ConfigCommon.EFN_YAMATO_HF_BLADE.get())
+            instance.playSound(sound, vol, pitch);
     }
 
     @Unique
@@ -190,4 +191,11 @@ public abstract class MixinHFBladePassive {
             });
         }
     }
+
+    @Inject(method = "applySprintSpeedBoost", at = @At("HEAD"), cancellable = true)
+    public void maybeCancelSprintBoost(SkillContainer container, CallbackInfo ci){
+        if(ConfigCommon.EFN_CANCEL_HF_BLADE_SPEED_BOOST.get())
+            ci.cancel();
+    }
+
 }

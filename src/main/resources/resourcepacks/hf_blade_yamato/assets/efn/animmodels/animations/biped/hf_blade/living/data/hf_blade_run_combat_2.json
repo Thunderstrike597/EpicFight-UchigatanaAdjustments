@@ -1,0 +1,31 @@
+{
+  "layer":"COMPOSITE_LAYER",
+  "priority":"HIGHEST",
+  "masks":
+  [
+    {
+      "livingmotion":"ALL",
+      "type":"arms"
+    },
+    {
+      "livingmotion":"IDLE",
+      "type":"none"
+    },
+    {
+      "livingmotion":"WALK",
+      "type":"root_upper_joints"
+    },
+    {
+      "livingmotion":"KNEEL",
+      "type":"arms"
+    },
+    {
+      "livingmotion":"SWIM",
+      "type":"arms"
+    },
+    {
+      "livingmotion":"INACTION",
+      "type":"arms"
+    }
+  ]
+}

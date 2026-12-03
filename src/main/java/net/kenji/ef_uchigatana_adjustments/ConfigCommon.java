@@ -13,6 +13,11 @@ public class ConfigCommon {
     public static final ForgeConfigSpec.ConfigValue<Boolean> CHANGE_HF_BLADE_DOUBLE_JUMP_ANIM;
     public static final ForgeConfigSpec.ConfigValue<Boolean> SWAP_HF_BLADE_LIVING_ANIMATIONS;
     public static final ForgeConfigSpec.ConfigValue<Boolean> UNSHEATH_ON_INTERRUPTED_SHEATH;
+    public static final ForgeConfigSpec.ConfigValue<Boolean> EFN_YAMATO_PERSISTENT_UNSHEATH;
+    public static final ForgeConfigSpec.IntValue EFN_YAMATO_SHEATH_DELAY_TICKS;
+    public static final ForgeConfigSpec.ConfigValue<Boolean> EFN_CANCEL_HF_BLADE_SPEED_BOOST;
+    public static final ForgeConfigSpec.ConfigValue<Boolean> EFN_YAMATO_HF_BLADE;
+
 
     public static final ForgeConfigSpec SPEC;
 
@@ -41,6 +46,19 @@ public class ConfigCommon {
                     true);
             UNSHEATH_ON_INTERRUPTED_SHEATH = BUILDER.comment("If a sheathing animation is interrupted before the weapon actually reaches the sheath (dodge, double jump, etc.), set the weapon to unsheathed instead of forcing the sheathed render. If 'false', the weapon is rendered as sheathed.").define(
                     "Unsheath When Sheathing Is Interrupted",
+                    true);
+            EFN_YAMATO_PERSISTENT_UNSHEATH = BUILDER.comment("If 'true', EFN's Yamato stays drawn after an unsheathed attack, then plays a sheathing animation once you stop attacking. If 'false', EFN's default behaviour is used (drawn only during those attacks).").define(
+                    "Yamato Stays Unsheathed After Attacks",
+                    true);
+            EFN_YAMATO_SHEATH_DELAY_TICKS = BUILDER.comment("How many ticks (20 = 1 second) the player must be idle after an unsheathed Yamato attack before the sheathing animation plays. 0 = immediately.").defineInRange(
+                    "Yamato Sheath Delay Ticks",
+                    0, 0, 200);
+
+            EFN_CANCEL_HF_BLADE_SPEED_BOOST = BUILDER.comment("If 'true', EFN's HF-Blade no longer has a sprint boost when held").define(
+                    "Cancel HF-Blade Speed Boost",
+                    true);
+            EFN_YAMATO_HF_BLADE = BUILDER.comment("If 'true', EFN's HF-Blade uses the yamato model and sheath sound").define(
+                    "Yamato-Like HF-Blade ",
                     true);
             BUILDER.pop();
         BUILDER.pop();

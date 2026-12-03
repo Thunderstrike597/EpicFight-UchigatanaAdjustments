@@ -1,5 +1,6 @@
 package net.kenji.ef_uchigatana_adjustments;
 
+import net.kenji.ef_uchigatana_adjustments.mixins.compat.efn.MixinEFNHFBladeAnimations;
 import net.p1nero.ss.SwordSoaringMod;
 import org.objectweb.asm.tree.ClassNode;
 import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
@@ -43,9 +44,19 @@ public class CompatMixinPlugin implements IMixinConfigPlugin {
                 return false;
             if(mixinClassName.endsWith("MixinMurasamaSheathEffect"))
                 return false;
+            if(mixinClassName.endsWith("MixinRenderYamato"))
+                return false;
+            if(mixinClassName.endsWith("MixinEFNWeaponCapabilityPresets"))
+                return false;
+            if(mixinClassName.endsWith("MixinLivingEntityPatchSound"))
+                return false;
+            if(mixinClassName.endsWith("MixinEFNHFBladeAnimations"))
+                return false;
         }
         return true;
     }
+
+
 
     // unused methods:
     @Override public void onLoad(String mixinPackage) {}

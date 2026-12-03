@@ -1,0 +1,21 @@
+{
+  "renderer": "efn:mesh_item_murasama",
+
+  "mesh1_texture": "efn:textures/item/weapon/yamato_dmc4.png",
+  "mesh1_texture_l": "efn:textures/item/weapon/yamato_dmc4.png",
+  "mesh1_main": "efn:weapon/yamato_dmc4",
+
+  "mesh2_texture": "efn:textures/item/weapon/yamato_dmc4.png",
+  "mesh2_texture_l": "efn:textures/item/weapon/yamato_dmc4.png",
+  "mesh2_main": "efn:weapon/yamato_dmc4_in_sheath",
+  "trail": {
+    "color": [200, 200, 200],
+    "begin_pos": [0.0, 0.0, -0.2],
+    "end_pos": [0.0, 0.4, -2.2],
+    "lifetime": 6,
+    "interpolations": 4,
+    "texture_path": "efn:textures/trail/power3.png",
+    "particle_type": "efn:bloom_trail"
+  },
+  "appeared_in_afterimage":false
+}
