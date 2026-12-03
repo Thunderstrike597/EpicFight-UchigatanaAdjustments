@@ -116,7 +116,7 @@ public final class YamatoSheathManager {
 
         // ---- unsheathed and not attacking ----
 
-        if (current.equals(YamatoSheathAnimations.YAMATO_SHEATH)) {
+        if (current.equals(EFNCompatAnimations.YAMATO_SHEATH)) {
             state.sawSheathAnim = true;    // the time events take it from here
             return;
         }
@@ -142,7 +142,7 @@ public final class YamatoSheathManager {
         if (state.idleSince < 0L) state.idleSince = now;
         if (now - state.idleSince < ConfigCommon.EFN_YAMATO_SHEATH_DELAY_TICKS.get()) return;
 
-        patch.playAnimationSynchronized(YamatoSheathAnimations.YAMATO_SHEATH, 0.0F);
+        patch.playAnimationSynchronized(EFNCompatAnimations.YAMATO_SHEATH, 0.0F);
         state.requested = true;
         state.sawSheathAnim = false;
         state.requestTick = now;

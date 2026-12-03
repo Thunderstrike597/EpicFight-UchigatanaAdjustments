@@ -29,7 +29,6 @@ import yesman.epicfight.api.animation.types.LayerOffAnimation;
 import yesman.epicfight.api.animation.types.StaticAnimation;
 import yesman.epicfight.api.asset.AssetAccessor;
 import yesman.epicfight.api.client.animation.ClientAnimator;
-import yesman.epicfight.config.ClientConfig;
 import yesman.epicfight.model.armature.types.ToolHolderArmature;
 import yesman.epicfight.skill.SkillContainer;
 import yesman.epicfight.world.capabilities.entitypatch.LivingEntityPatch;
@@ -135,7 +134,7 @@ public class EFNCompat {
             if (pack != null) e.addRepositorySource(consumer -> consumer.accept(pack));
         }
 
-        public static boolean enabled() {
+        public static boolean hfYamatoEnabled() {
             if (ConfigCommon.SPEC.isLoaded()) {
                 return ConfigCommon.EFN_YAMATO_HF_BLADE.get();
             }
@@ -169,12 +168,12 @@ public class EFNCompat {
 
             @Override
             public @Nullable IoSupplier<InputStream> getResource(PackType type, ResourceLocation loc) {
-                return enabled() ? super.getResource(type, loc) : null;
+                return hfYamatoEnabled() ? super.getResource(type, loc) : null;
             }
 
             @Override
             public void listResources(PackType type, String ns, String path, ResourceOutput out) {
-                if (enabled()) super.listResources(type, ns, path, out);
+                if (hfYamatoEnabled()) super.listResources(type, ns, path, out);
             }
         }
     }

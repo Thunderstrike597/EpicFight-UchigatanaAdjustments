@@ -24,7 +24,7 @@ public abstract class MixinLivingEntityPatchSound {
                     at = @At("HEAD"), argsOnly = true, ordinal = 0)
     private SoundEvent efUchi$swapSheathSound(SoundEvent sound) {
         if (sound != EpicFightSounds.SWORD_IN.get()) return sound;
-        if (!EFNCompat.EFNEvents.enabled()) return sound;
+        if (!EFNCompat.EFNEvents.hfYamatoEnabled()) return sound;
 
         LivingEntityPatch<?> self = (LivingEntityPatch<?>) (Object) this;
         ItemStack main = self.getOriginal().getMainHandItem();

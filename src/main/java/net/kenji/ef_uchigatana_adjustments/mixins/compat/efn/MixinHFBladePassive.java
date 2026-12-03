@@ -8,8 +8,10 @@ import com.hm.efn.gameasset.animations.EFNDodgeAnimations;
 import com.hm.efn.gameasset.animations.EFNHfBladeAnimations;
 import com.hm.efn.skill.dodge.MurasamaDodge;
 import com.hm.efn.skill.weapon_passive.HfBladePassive;
+import com.p1nero.invincible.client.InvincibleKeyMappings;
 import net.kenji.ef_uchigatana_adjustments.ConfigCommon;
 import net.kenji.ef_uchigatana_adjustments.compat.EFNCompat;
+import net.minecraft.client.Minecraft;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.player.Player;
 import org.spongepowered.asm.mixin.Final;
@@ -24,6 +26,7 @@ import yesman.epicfight.api.animation.AnimationManager;
 import yesman.epicfight.api.animation.types.StaticAnimation;
 import yesman.epicfight.api.asset.AssetAccessor;
 import yesman.epicfight.api.client.input.MovementDirection;
+import yesman.epicfight.client.input.EpicFightKeyMappings;
 import yesman.epicfight.client.world.capabilites.entitypatch.player.LocalPlayerPatch;
 import yesman.epicfight.gameasset.Animations;
 import yesman.epicfight.skill.SkillContainer;
@@ -68,6 +71,9 @@ public abstract class MixinHFBladePassive {
     @Shadow
     public abstract void setMurasamaSheathMesh(SkillContainer container, boolean isSheath);
 
+    @Shadow
+    protected abstract void handleSprintSheathAnimation(SkillContainer container, MovementInputEvent event);
+
     @Unique
     private MovementInputEvent efUchi$currentInput;
 
@@ -89,6 +95,20 @@ public abstract class MixinHFBladePassive {
             instance.playAnimationSynchronized(animation, transition);
         }
         this.efUchi$currentInput = null;
+    }
+    @Redirect(
+            method = "lambda$setupEventListeners$1",
+            at = @At(
+                    value = "INVOKE",
+                    target = "Lcom/hm/efn/skill/weapon_passive/HfBladePassive;handleSprintSheathAnimation(Lyesman/epicfight/skill/SkillContainer;Lyesman/epicfight/world/entity/eventlistener/MovementInputEvent;)V"
+            )
+    )
+    public void maybeStopSheathInputEvent(HfBladePassive instance, SkillContainer container, MovementInputEvent event){
+        if(ConfigCommon.EFN_DISABLE_HF_BLADE_SPRINT_SHEATH.get())
+         return;
+
+        this.handleSprintSheathAnimation(container, event);
+
     }
 
     @Redirect(
@@ -203,7 +223,7 @@ public abstract class MixinHFBladePassive {
             at = @At(value = "INVOKE", target = "Ljava/lang/Object;equals(Ljava/lang/Object;)Z"))
     private boolean efUchi$yamatoStepCountsAsAirDodge(Object current, Object other) {
         if (other == EFNDodgeAnimations.MURASAMA_ROLL_F_AIR
-                && EFNCompat.EFNEvents.enabled()
+                && EFNCompat.EFNEvents.hfYamatoEnabled()
                 && efUchi$isYamatoUpDown(current)) {
             return true;
         }

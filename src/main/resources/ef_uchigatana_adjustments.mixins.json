@@ -21,7 +21,9 @@
     "compat.efn.MixinRenderYamato",
     "compat.efn.MixinLivingEntityPatchSound",
     "compat.efn.MixinEFNHFBladeAnimations",
-    "compat.efn.MixinMurasamaDodge"
+    "compat.efn.MixinMurasamaDodge",
+    "compat.efn.MixinEFNItem",
+    "compat.efn.MixinHfBlade"
   ],
   "injectors": {
     "defaultRequire": 1

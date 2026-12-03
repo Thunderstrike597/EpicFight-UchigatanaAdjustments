@@ -25,7 +25,7 @@ import yesman.epicfight.world.capabilities.item.CapabilityItem;
 
 import java.util.function.Function;
 
-@Mixin(EFNWeaponCapabilityPresets.class)
+@Mixin(value = EFNWeaponCapabilityPresets.class, remap = false)
 public class MixinEFNWeaponCapabilityPresets {
    @Shadow
    public static final Function<Item, CapabilityItem.Builder> HF_BLADE = (item) -> AdvanceWeaponCapability.builder().category(CapabilityItem.WeaponCategories.TACHI).styleProvider((entityPatch) -> {

@@ -46,7 +46,7 @@ public final class HfYamatoDodge {
     public static boolean isActive(Player player) {
         return player != null
                 && HF_BLADE.equals(ForgeRegistries.ITEMS.getKey(player.getMainHandItem().getItem()))
-                && EFNCompat.EFNEvents.enabled() && player.getMainHandItem().getOrCreateTag().getInt("murasama_sheath") == 1;
+                && EFNCompat.EFNEvents.hfYamatoEnabled() && player.getMainHandItem().getOrCreateTag().getInt("murasama_sheath") == 1;
     }
 
     @SuppressWarnings("unchecked")

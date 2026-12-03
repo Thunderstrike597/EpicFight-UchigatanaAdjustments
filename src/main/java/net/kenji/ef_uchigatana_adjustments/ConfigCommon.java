@@ -17,6 +17,7 @@ public class ConfigCommon {
     public static final ForgeConfigSpec.IntValue EFN_YAMATO_SHEATH_DELAY_TICKS;
     public static final ForgeConfigSpec.ConfigValue<Boolean> EFN_CANCEL_HF_BLADE_SPEED_BOOST;
     public static final ForgeConfigSpec.ConfigValue<Boolean> EFN_YAMATO_HF_BLADE;
+    public static final ForgeConfigSpec.ConfigValue<Boolean> EFN_DISABLE_HF_BLADE_SPRINT_SHEATH;
 
 
     public static final ForgeConfigSpec SPEC;
@@ -59,6 +60,9 @@ public class ConfigCommon {
                     true);
             EFN_YAMATO_HF_BLADE = BUILDER.comment("If 'true', EFN's HF-Blade uses the yamato model and sheath sound").define(
                     "Yamato-Like HF-Blade ",
+                    true);
+            EFN_DISABLE_HF_BLADE_SPRINT_SHEATH = BUILDER.comment("If 'true', the player must press the 'Special Ability 2' key from  mod 'Invincible Lib' in order to sheath EFN's HF-Blade").define(
+                    "Disable HF-Blade Sprint Sheath",
                     true);
             BUILDER.pop();
         BUILDER.pop();

@@ -72,7 +72,7 @@ public final class YamatoSheathClient {
 
         boolean flag = YamatoSheathManager.isUnsheathed(stack);
         boolean drawnAttack = YamatoSheathManager.isUnsheathedAnimation(current);
-        boolean sheathPlaying = patch.getAnimator().getPlayer(YamatoSheathAnimations.YAMATO_SHEATH).isPresent();
+        boolean sheathPlaying = patch.getAnimator().getPlayer(EFNCompatAnimations.YAMATO_SHEATH).isPresent();
         boolean inaction = patch.getEntityState().inaction();
 
         if (DEBUG) {
@@ -113,7 +113,7 @@ public final class YamatoSheathClient {
         if (idleSince < 0L) idleSince = now;
         if (now - idleSince < ConfigCommon.EFN_YAMATO_SHEATH_DELAY_TICKS.get()) return;
 
-        patch.playAnimationSynchronized(YamatoSheathAnimations.YAMATO_SHEATH, 0.0F);
+        patch.playAnimationSynchronized(EFNCompatAnimations.YAMATO_SHEATH, 0.0F);
         requested = true;
         requestTick = now;
     }

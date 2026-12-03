@@ -1,16 +1,21 @@
 package net.kenji.ef_uchigatana_adjustments.mixins.compat.efn;
 
+import com.hm.efn.item.custom.HfBladeItem;
 import com.hm.efn.mobeffects.MurasamaSheathEffect;
 import net.kenji.ef_uchigatana_adjustments.ConfigCommon;
+import net.kenji.ef_uchigatana_adjustments.compat.EFNCompat;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(value = MurasamaSheathEffect.class)
 public abstract class MixinMurasamaSheathEffect {
@@ -24,5 +29,11 @@ public abstract class MixinMurasamaSheathEffect {
             return;
         }
         instance.playSound(pPlayer, pPos, pSound, pCategory, pVolume, pPitch);
+    }
+    @Inject(method = "applyEffectTick", at = @At("HEAD"), cancellable = true)
+    private void maybeCancelApply(LivingEntity entity, int amplifier, CallbackInfo ci){
+        if(!EFNCompat.EFNEvents.hfYamatoEnabled())return;
+        if(!(entity.getMainHandItem().getItem() instanceof HfBladeItem))return;
+        ci.cancel();
     }
 }

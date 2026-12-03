@@ -3,10 +3,9 @@ package net.kenji.ef_uchigatana_adjustments;
 import com.asanginxst.epicfightx.gameassets.EFXSkillDataKeys;
 import com.asanginxst.epicfightx.gameassets.EpicFightSkillsX;
 import com.hm.efn.gameasset.EFNSKillDataKeys;
-import com.hm.efn.gameasset.animations.EFNDodgeAnimations;
 import com.hm.efn.gameasset.combos.HfBlade;
 import com.mojang.logging.LogUtils;
-import net.kenji.ef_uchigatana_adjustments.compat.efn.YamatoSheathAnimations;
+import net.kenji.ef_uchigatana_adjustments.compat.efn.EFNCompatAnimations;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.server.ServerStartingEvent;
@@ -46,7 +45,7 @@ public class EpicFightUchigatanaAdjustments {
         // Register the commonSetup method for modloading
         modEventBus.addListener(this::loadCompleteSetup);
         if (EFN_LOADED) {
-            modEventBus.addListener(YamatoSheathAnimations::register);   // Yamato sheathing animation
+            modEventBus.addListener(EFNCompatAnimations::register);   // Yamato sheathing animation
         }
 
         // Register ourselves for server and other game events we are interested in

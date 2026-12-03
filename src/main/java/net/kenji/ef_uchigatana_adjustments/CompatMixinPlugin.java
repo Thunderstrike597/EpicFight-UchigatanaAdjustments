@@ -1,6 +1,7 @@
 package net.kenji.ef_uchigatana_adjustments;
 
 import net.kenji.ef_uchigatana_adjustments.mixins.compat.efn.MixinEFNHFBladeAnimations;
+import net.kenji.ef_uchigatana_adjustments.mixins.compat.efn.MixinHfBlade;
 import net.p1nero.ss.SwordSoaringMod;
 import org.objectweb.asm.tree.ClassNode;
 import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
@@ -52,6 +53,11 @@ public class CompatMixinPlugin implements IMixinConfigPlugin {
                 return false;
             if(mixinClassName.endsWith("MixinEFNHFBladeAnimations"))
                 return false;
+            if(mixinClassName.endsWith("MixinEFNItem"))
+                return false;
+            if(mixinClassName.endsWith("MixinHfBlade"))
+                return false;
+
         }
         return true;
     }

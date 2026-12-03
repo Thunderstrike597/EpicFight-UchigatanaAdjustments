@@ -5,7 +5,7 @@
   [
     {
       "livingmotion":"ALL",
-      "type":"upper_joints"
+      "type":"arms"
     },
     {
       "livingmotion":"IDLE",
