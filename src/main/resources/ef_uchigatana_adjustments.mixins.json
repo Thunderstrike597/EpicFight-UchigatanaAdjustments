@@ -20,7 +20,8 @@
     "compat.efn.MixinMurasamaSheathEffect",
     "compat.efn.MixinRenderYamato",
     "compat.efn.MixinLivingEntityPatchSound",
-    "compat.efn.MixinEFNHFBladeAnimations"
+    "compat.efn.MixinEFNHFBladeAnimations",
+    "compat.efn.MixinMurasamaDodge"
   ],
   "injectors": {
     "defaultRequire": 1

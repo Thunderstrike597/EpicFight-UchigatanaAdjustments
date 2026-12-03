@@ -5,6 +5,7 @@ import com.hm.efn.client.renderer.RenderYamato_DMC;
 import com.hm.efn.gameasset.EFNAnimations;
 import com.hm.efn.gameasset.animations.EFNYamatoAnimations;
 import com.mojang.blaze3d.vertex.PoseStack;
+import net.kenji.ef_uchigatana_adjustments.compat.EFNCompat;
 import net.kenji.ef_uchigatana_adjustments.compat.SwordSoaringCompat;
 import net.kenji.ef_uchigatana_adjustments.EpicFightUchigatanaAdjustments;
 import net.kenji.ef_uchigatana_adjustments.compat.efn.YamatoSheathManager;
@@ -100,10 +101,7 @@ public abstract class MixinRenderYamato {
             OpenMatrix4f.createRotatorDeg(EF_UCHI$TOOL_L_FLIP_DEGREES, EF_UCHI$TOOL_L_FLIP_AXIS);
 
     /** Animation folder EFN (and this mod's sheath animation) keep Yamato animations in. */
-    @Unique
-    private static final String EF_UCHI$YAMATO_ANIM_FOLDER = "biped/yamato/";
-    @Unique
-    private static final String EF_UCHI$DODGE_ANIM_FOLDER = "biped/dodge/";
+
     @Unique
     private boolean efUchi$flipToolL;
 
@@ -114,7 +112,7 @@ public abstract class MixinRenderYamato {
                                      int packedLight, float partialTicks, CallbackInfo ci) {
         this.efUchi$renderStack = stack;
         this.efUchi$renderPatch = entitypatch;
-        this.efUchi$flipToolL = efUchi$shouldFlipToolL(entitypatch);
+        this.efUchi$flipToolL = EFNCompat.efUchi$shouldFlipToolL(entitypatch);
     }
 
     /** Flip Tool_L on a copy of the pose matrices, so nothing else rendering this armature is affected. */
@@ -131,53 +129,6 @@ public abstract class MixinRenderYamato {
         return copy;
     }
 
-    /**
-     * Finds the animation that is actually posing Tool_L right now (top-most visible layer whose
-     * joint mask includes it, else the base layer), and flips unless it is a Yamato animation.
-     */
-    @Unique
-    private static boolean efUchi$shouldFlipToolL(LivingEntityPatch<?> patch) {
-        if (patch == null || !patch.isLogicalClient()) return false;
-        if (!(patch.getArmature() instanceof ToolHolderArmature tools)) return false;
-        ClientAnimator animator = patch.getClientAnimator();
-        if (animator == null) return false;
-
-        String toolL = tools.leftToolJoint().getName();
-        AssetAccessor<?>[] source = new AssetAccessor<?>[1];
-
-        animator.iterVisibleLayersUntilFalse(layer -> {
-            AssetAccessor<? extends DynamicAnimation> playing = layer.animationPlayer.getAnimation();
-            if (playing == null || playing.get() == null || playing.get() instanceof LayerOffAnimation) {
-                return true;   // empty or fading out: look at the layer below
-            }
-            DynamicAnimation anim = playing.get();
-            boolean drivesToolL = anim.getJointMaskEntry(patch, true)
-                    .map(mask -> !mask.isMasked(layer.getLivingMotion(patch, true), toolL))
-                    .orElse(true);
-            if (drivesToolL) {
-                source[0] = anim.getRealAnimation();
-                return false;
-            }
-            return true;
-        });
-
-        if (source[0] == null) {
-            AnimationPlayer base = animator.getPlayerFor(null);
-            if (base == null || base.getAnimation() == null || base.getAnimation().get() == null) return false;
-            source[0] = base.getAnimation().get().getRealAnimation();
-        }
-        return !efUchi$isYamatoAnimation(source[0]);
-    }
-
-    @Unique
-    private static boolean efUchi$isYamatoAnimation(AssetAccessor<?> animation) {
-        if (animation == null) return false;
-        ResourceLocation id = animation.registryName();
-        if (id == null) return false;
-        boolean ourNamespace = "efn".equals(id.getNamespace())
-                || EpicFightUchigatanaAdjustments.MODID.equals(id.getNamespace());   // includes YAMATO_SHEATH
-        return ourNamespace && (id.getPath().startsWith(EF_UCHI$YAMATO_ANIM_FOLDER) || id.getPath().startsWith(EF_UCHI$DODGE_ANIM_FOLDER));
-    }
 
     /**
      * EFN only draws the Yamato (mesh2) while one of its isUseMesh2 animations is playing.

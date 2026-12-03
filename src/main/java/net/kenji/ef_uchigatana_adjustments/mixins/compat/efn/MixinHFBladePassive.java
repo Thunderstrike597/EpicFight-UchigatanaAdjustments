@@ -9,6 +9,7 @@ import com.hm.efn.gameasset.animations.EFNHfBladeAnimations;
 import com.hm.efn.skill.dodge.MurasamaDodge;
 import com.hm.efn.skill.weapon_passive.HfBladePassive;
 import net.kenji.ef_uchigatana_adjustments.ConfigCommon;
+import net.kenji.ef_uchigatana_adjustments.compat.EFNCompat;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.player.Player;
 import org.spongepowered.asm.mixin.Final;
@@ -198,4 +199,20 @@ public abstract class MixinHFBladePassive {
             ci.cancel();
     }
 
+    @Redirect(method = {"updateContainer", "lambda$setupEventListeners$8"},
+            at = @At(value = "INVOKE", target = "Ljava/lang/Object;equals(Ljava/lang/Object;)Z"))
+    private boolean efUchi$yamatoStepCountsAsAirDodge(Object current, Object other) {
+        if (other == EFNDodgeAnimations.MURASAMA_ROLL_F_AIR
+                && EFNCompat.EFNEvents.enabled()
+                && efUchi$isYamatoUpDown(current)) {
+            return true;
+        }
+        return current.equals(other);
+    }
+
+    @Unique
+    private static boolean efUchi$isYamatoUpDown(Object anim) {
+        return anim != null && (anim.equals(EFNDodgeAnimations.YAMATO_STEP_U)
+                || anim.equals(EFNDodgeAnimations.YAMATO_STEP_D));
+    }
 }
